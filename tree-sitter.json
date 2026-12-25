@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "gren",
+      "camelcase": "Gren",
+      "scope": "source.gren",
+      "path": ".",
+      "file-types": ["gren"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^gren$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Gren grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Kolja Lampe"
+      },
+      {
+        "name": "Mae Brooks"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-gren"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+==================
+Empty and renaming record patterns
+==================
+
+f =
+    \{} -> Just {}
+
+g m =
+    when m is
+        Just {} ->
+            1
+
+        Just { key = k, value = v } ->
+            k
+
+{- a {- nested -} b -}
+h =
+    1
+
+---
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (anonymous_function_expr
+      (backslash)
+      (pattern
+        (record_pattern))
+      (arrow)
+      (function_call_expr
+        (value_expr
+          (upper_case_qid
+            (upper_case_identifier)))
+        (record_expr))))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (when_is_expr
+      (when)
+      (value_expr
+        (value_qid
+          (lower_case_identifier)))
+      (is)
+      (when_is_branch
+        (pattern
+          (union_pattern
+            (upper_case_qid
+              (upper_case_identifier))
+            (record_pattern)))
+        (arrow)
+        (number_constant_expr
+          (number_literal)))
+      (when_is_branch
+        (pattern
+          (union_pattern
+            (upper_case_qid
+              (upper_case_identifier))
+            (record_pattern
+              (record_pattern_field
+                (lower_case_identifier)
+                (eq)
+                (pattern
+                  (lower_pattern
+                    (lower_case_identifier))))
+              (record_pattern_field
+                (lower_case_identifier)
+                (eq)
+                (pattern
+                  (lower_pattern
+                    (lower_case_identifier)))))))
+        (arrow)
+        (value_expr
+          (value_qid
+            (lower_case_identifier))))))
+  (block_comment)
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal))))

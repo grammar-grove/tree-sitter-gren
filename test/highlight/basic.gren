@@ -1,0 +1,50 @@
+module Lamp exposing (Act(..), main, update, view)
+-- ^ keyword.other.gren
+--              ^ keyword.other.gren
+
+import Browser
+-- ^ meta.import.gren
+import Page exposing (Page, toggle, box, word)
+-- ^ meta.import.gren
+import Page.Events exposing (onPress)
+-- ^ meta.import.gren
+
+
+main =
+    Browser.sandbox { init = 0, update = update, view = view }
+
+
+type Act
+-- <- @keyword.type.gren
+--    ^ @storage.type.gren
+    = Brightens
+    -- ^ union.gren
+    | Darkening
+    -- ^ union.gren
+
+update : Act -> Model
+-- <- function.gren
+--     ^ keyword.other.gren
+--            ^ keyword.operator.arrow.gren
+
+update msg level =
+    when msg is
+    --       ^ keyword.control.gren
+        Brightens ->
+                -- ^ keyword.operator.arrow.gren
+            level + 1
+            --    ^ keyword.operator.gren
+
+        Darkening ->
+            level - 1
+            --      ^ constant.numeric.gren
+
+view level =
+    --     ^ keyword.operator.assignment.gren
+    box []
+        [ toggle [ onPress Darkening ] [ word "-" ]
+        --                                    ^ string.gren
+        --                                      ^ string.gren
+        , box [] [ word (String.fromInt level) ]
+        , toggle [ onPress Brightens ] [ word "+" ]
+        ]

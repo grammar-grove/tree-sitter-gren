@@ -1,0 +1,10 @@
+==================
+Scanner does not pop the top level
+:error
+==================
+
+={--}let=(X->.})
+ i=s in
+---
+
+

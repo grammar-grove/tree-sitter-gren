@@ -1,0 +1,953 @@
+================================================================================
+Matching a list
+================================================================================
+
+firstPending queue =
+    when queue.pending is
+      [] ->
+        Just queue.fallback
+
+      [""] ->
+        Just queue.fallback
+
+      _ ->
+        firstPending remainder
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (when_is_expr
+      (when)
+      (field_access_expr
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))
+        (dot)
+        (lower_case_identifier))
+      (is)
+      (when_is_branch
+        (pattern
+          (list_pattern))
+        (arrow)
+        (function_call_expr
+          (value_expr
+            (upper_case_qid
+              (upper_case_identifier)))
+          (field_access_expr
+            (value_expr
+              (value_qid
+                (lower_case_identifier)))
+            (dot)
+            (lower_case_identifier))))
+      (when_is_branch
+        (pattern
+          (list_pattern
+            (pattern
+              (string_constant_expr
+                (open_quote)
+                (close_quote)))))
+        (arrow)
+        (function_call_expr
+          (value_expr
+            (upper_case_qid
+              (upper_case_identifier)))
+          (field_access_expr
+            (value_expr
+              (value_qid
+                (lower_case_identifier)))
+            (dot)
+            (lower_case_identifier))))
+      (when_is_branch
+        (pattern
+          (anything_pattern
+            (underscore)))
+        (arrow)
+        (function_call_expr
+          (value_expr
+            (value_qid
+              (lower_case_identifier)))
+          (value_expr
+            (value_qid
+              (lower_case_identifier))))))))
+
+================================================================================
+Type with non english characters
+================================================================================
+
+type Color
+    = Color赤
+    | Color緑
+    | Color青
+
+
+
+--------------------------------------------------------------------------------
+
+(file
+  (type_declaration
+    (type)
+    (upper_case_identifier)
+    (eq)
+    (union_variant
+      (upper_case_identifier))
+    (union_variant
+      (upper_case_identifier))
+    (union_variant
+      (upper_case_identifier))))
+
+================================================================================
+Negate
+================================================================================
+
+negate n =
+  -n
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (negate_expr
+      (operator_identifier)
+      (value_expr
+        (value_qid
+          (lower_case_identifier))))))
+
+================================================================================
+Negate and negative number
+================================================================================
+
+xsOpp =
+    List.range -n -1
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (function_call_expr
+      (value_expr
+        (value_qid
+          (upper_case_identifier)
+          (dot)
+          (lower_case_identifier)))
+      (negate_expr
+        (operator_identifier)
+        (value_expr
+          (value_qid
+            (lower_case_identifier))))
+      (number_constant_expr
+        (number_literal)))))
+
+================================================================================
+Char Escaped
+================================================================================
+
+charTest =
+  '\''
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (char_constant_expr
+      (open_char)
+      (string_escape)
+      (close_char))))
+
+================================================================================
+Chars
+================================================================================
+
+warm =
+    [ 'r', 'e', 'd', 'o', 'r', 'a', 'n', 'g', 'e', 'y', 'e', 'l', 'l', 'o', 'w', 'a', 'm', 'b', 'e', 'r', 'g', 'o', 'l', 'd', 'x', 'z' ]
+
+
+loud =
+    [ 'S', 'I', 'R', 'E', 'N', 'H', 'O', 'R', 'N', 'B', 'E', 'L', 'L', 'D', 'R', 'U', 'M', 'G', 'O', 'N', 'G', 'P', 'I', 'P', 'E', 'S' ]
+
+
+primes =
+    [ '2', '3', '5', '7', '1', '1', '1', '3', '1', '7' ]
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (list_expr
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (list_expr
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (list_expr
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char))
+      (char_constant_expr
+        (open_char)
+        (regular_string_part)
+        (close_char)))))
+
+================================================================================
+Strings
+================================================================================
+
+string1 =
+        ""
+
+string2 =
+        "15131465"
+
+string3 =
+        "string1"
+
+string4 =
+        "string{(*)]+]}"
+
+string5 =
+        "string with space"
+
+string7 =
+        "-"
+
+string8 =
+        "--"
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (string_constant_expr
+      (open_quote)
+      (regular_string_part)
+      (close_quote))))
+
+================================================================================
+Numbers
+================================================================================
+
+number =
+    1
+
+minusNumber =
+    -1
+
+float =
+    1.5
+
+eNumber =
+    1e12
+
+eNumberWithDot =
+    1.0e-12
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal)))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier))
+    (eq)
+    (number_constant_expr
+      (number_literal))))
+
+================================================================================
+Infix operators
+================================================================================
+
+infix right 0 (<|) = feedLeft
+infix left  0 (|>) = feedRight
+infix right 2 (||) = either
+infix right 3 (&&) = both
+infix non   4 (==) = same
+infix non   4 (/=) = differs
+infix non   4 (<) = below
+infix non   4 (>) = above
+infix non   4 (<=) = atMost
+infix non   4 (>=) = atLeast
+infix right 5 (++) = join
+infix left  6 (+) = plus
+infix left  6 (-) = minus
+infix left  7 (*) = times
+infix left  7 (/) = over
+infix left  7 (//) = whole
+infix right 8 (^) = raise
+infix left  9 (<<) = after
+infix right 9 (>>) = before
+
+--------------------------------------------------------------------------------
+
+(file
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier))))
+  (infix_declaration
+    (infix)
+    (lower_case_identifier)
+    (number_literal)
+    (operator_identifier)
+    (eq)
+    (value_expr
+      (value_qid
+        (lower_case_identifier)))))
+
+================================================================================
+Number literal
+================================================================================
+
+isTeen : Int -> Bool
+isTeen age =
+  let
+    years =
+      toYears age
+  in
+    years <= 0x13 && 0x0D <= years
+
+--------------------------------------------------------------------------------
+
+(file
+  (type_annotation
+    (lower_case_identifier)
+    (colon)
+    (type_expression
+      (type_ref
+        (upper_case_qid
+          (upper_case_identifier)))
+      (arrow)
+      (type_ref
+        (upper_case_qid
+          (upper_case_identifier)))))
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (let_in_expr
+      (value_declaration
+        (function_declaration_left
+          (lower_case_identifier))
+        (eq)
+        (function_call_expr
+          (value_expr
+            (value_qid
+              (lower_case_identifier)))
+          (value_expr
+            (value_qid
+              (lower_case_identifier)))))
+      (bin_op_expr
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))
+        (operator
+          (operator_identifier))
+        (number_constant_expr
+          (number_literal))
+        (operator
+          (operator_identifier))
+        (number_constant_expr
+          (number_literal))
+        (operator
+          (operator_identifier))
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))))))
+
+================================================================================
+One line if
+================================================================================
+
+flip offset =
+  if below offset 0 then -offset else offset
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (if_else_expr
+      (function_call_expr
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))
+        (number_constant_expr
+          (number_literal)))
+      (negate_expr
+        (operator_identifier)
+        (value_expr
+          (value_qid
+            (lower_case_identifier))))
+      (value_expr
+        (value_qid
+          (lower_case_identifier))))))
+
+================================================================================
+Named anonymous function
+================================================================================
+
+makePows start base =
+    if start < 0 then
+        \x -> -(base ^ -x)
+
+    else
+        \x -> base ^ x
+
+--------------------------------------------------------------------------------
+
+(file
+  (value_declaration
+    (function_declaration_left
+      (lower_case_identifier)
+      (lower_pattern
+        (lower_case_identifier))
+      (lower_pattern
+        (lower_case_identifier)))
+    (eq)
+    (if_else_expr
+      (bin_op_expr
+        (value_expr
+          (value_qid
+            (lower_case_identifier)))
+        (operator
+          (operator_identifier))
+        (number_constant_expr
+          (number_literal)))
+      (anonymous_function_expr
+        (backslash)
+        (pattern
+          (lower_pattern
+            (lower_case_identifier)))
+        (arrow)
+        (negate_expr
+          (operator_identifier)
+          (parenthesized_expr
+            (bin_op_expr
+              (value_expr
+                (value_qid
+                  (lower_case_identifier)))
+              (operator
+                (operator_identifier))
+              (negate_expr
+                (operator_identifier)
+                (value_expr
+                  (value_qid
+                    (lower_case_identifier))))))))
+      (anonymous_function_expr
+        (backslash)
+        (pattern
+          (lower_pattern
+            (lower_case_identifier)))
+        (arrow)
+        (bin_op_expr
+          (value_expr
+            (value_qid
+              (lower_case_identifier)))
+          (operator
+            (operator_identifier))
+          (value_expr
+            (value_qid
+              (lower_case_identifier))))))))
